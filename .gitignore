@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & Virtualenvs
+.env
+.venv/
+venv/
+ENV/
+
+# OS Generated Files
+.DS_Store
+desktop.ini
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+
+# Exported Temporary Logs
+audit.json
+audit.csv

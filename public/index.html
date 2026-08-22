@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoEmail AI | Autonomous Email-to-Action Dashboard</title>
+  
+  <!-- Google Fonts: Outfit, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <h1 class="logo-title">AutoEmail<span>AI</span></h1>
+          <p class="logo-subtitle">Autonomous Email-to-Action Agent</p>
+        </div>
+      </div>
+
+      <!-- Live Counters -->
+      <div class="system-stats">
+        <div class="stat-badge">
+          <span class="stat-value" id="stat-total-emails">0</span>
+          <span class="stat-label">Processed</span>
+        </div>
+        <div class="stat-badge badge-green">
+          <span class="stat-value" id="stat-invoices">0</span>
+          <span class="stat-label">Invoices</span>
+        </div>
+        <div class="stat-badge badge-cyan">
+          <span class="stat-value" id="stat-queries">0</span>
+          <span class="stat-label">Queries</span>
+        </div>
+        <div class="stat-badge badge-amber">
+          <span class="stat-value" id="stat-disputes">0</span>
+          <span class="stat-label">Disputes</span>
+        </div>
+        <div class="stat-badge badge-purple">
+          <span class="stat-value" id="stat-hitl">0</span>
+          <span class="stat-label">HITL Queue</span>
+        </div>
+        <div class="stat-badge badge-red">
+          <span class="stat-value" id="stat-spam">0</span>
+          <span class="stat-label">Spam</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="btn-toggle-auto" onclick="toggleAutoStream()">
+          <i class="fa-solid fa-play"></i> Auto-Stream: OFF
+        </button>
+        <button class="btn btn-primary" onclick="openSimulatorModal()">
+          <i class="fa-solid fa-paper-plane"></i> Test Live Email
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="tab-inbox">
+          <i class="fa-solid fa-inbox"></i> Inbox & Stream
+        </button>
+        <button class="nav-item" data-tab="tab-hitl">
+          <i class="fa-solid fa-user-shield"></i> HITL Triage Queue
+          <span class="count-pill purple" id="badge-hitl-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="tab-ledgers">
+          <i class="fa-solid fa-database"></i> Action Ledgers
+        </button>
+        <button class="nav-item" data-tab="tab-audit">
+          <i class="fa-solid fa-file-contract"></i> Audit Trail & Logs
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <h4><i class="fa-solid fa-shield-halved"></i> Governance Status</h4>
+        <p>SHA-256 Ledger Active. All autonomous actions logged with explainable AI reasoning.</p>
+        <div class="system-status-indicator">
+          <span class="status-dot"></span> Agent Engine Active
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="content-area">
+
+      <!-- TAB 1: INBOX & PROCESSING STREAM -->
+      <div class="tab-page active" id="tab-inbox">
+        <div class="page-header">
+          <div>
+            <h2>Inbox Stream & AI Classification</h2>
+            <p>Real-time intent classification, entity extraction, and autonomous action execution.</p>
+          </div>
+
+          <!-- Dynamic Search & Filter Controls -->
+          <div class="search-filter-group">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="search-inbox-input" placeholder="Search emails, vendors, INV #..." onkeyup="onSearchInput()">
+            </div>
+            <select id="intent-filter" onchange="renderInboxList()">
+              <option value="ALL">All Intents</option>
+              <option value="INVOICE_SUBMISSION">Invoice Submission</option>
+              <option value="PAYMENT_QUERY">Payment Query</option>
+              <option value="DISPUTE">Dispute</option>
+              <option value="SPAM">Spam</option>
+              <option value="AMBIGUOUS">Ambiguous / HITL</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inbox-grid">
+          <!-- Left Column: Email Stream List -->
+          <div class="card email-list-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-list"></i> Ingested Emails</h3>
+              <span class="item-count" id="inbox-count">0 emails</span>
+            </div>
+            <div class="email-list-scroll" id="email-list-container">
+              <!-- Dynamically populated emails -->
+            </div>
+          </div>
+
+          <!-- Right Column: Detail Inspector -->
+          <div class="card email-detail-card" id="email-detail-container">
+            <div class="empty-state">
+              <i class="fa-solid fa-envelope-open-text"></i>
+              <p>Select an email from the list to view classification breakdown and executed actions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: HITL TRIAGE QUEUE -->
+      <div class="tab-page" id="tab-hitl">
+        <div class="page-header">
+          <div>
+            <h2>Human-in-the-Loop (HITL) Triage Queue</h2>
+            <p>Borderline, low-confidence, or multi-intent emails flagged for human review & decision.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> Flagged Ambiguous Emails</h3>
+          </div>
+          <div id="hitl-queue-container">
+            <!-- HITL items list -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ACTION LEDGERS -->
+      <div class="tab-page" id="tab-ledgers">
+        <div class="page-header">
+          <div>
+            <h2>Autonomous Action Ledgers</h2>
+            <p>Structured ERP records & drafted communications generated by autonomous execution engines.</p>
+          </div>
+        </div>
+
+        <div class="tab-subnav">
+          <button class="subtab-btn active" data-subtab="subtab-invoices">Invoices Ledger</button>
+          <button class="subtab-btn" data-subtab="subtab-disputes">Dispute Tickets</button>
+          <button class="subtab-btn" data-subtab="subtab-replies">Drafted Replies</button>
+          <button class="subtab-btn" data-subtab="subtab-quarantine">Spam Quarantine</button>
+        </div>
+
+        <div class="subtab-content active" id="subtab-invoices">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-file-invoice-dollar"></i> Accounts Payable Invoice Ledger</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="table-invoices">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Vendor</th>
+                    <th>PO #</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtab-content" id="subtab-disputes">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-gavel"></i> Escalated Dispute Tickets</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="table-disputes">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Disputed Amt</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtab-content" id="subtab-replies">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-reply"></i> Auto-Drafted Contextual Email Replies</h3>
+            </div>
+            <div id="container-replies" class="replies-grid"></div>
+          </div>
+        </div>
+
+        <div class="subtab-content" id="subtab-quarantine">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-ban"></i> Quarantined Spam Emails</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="table-quarantine">
+                <thead>
+                  <tr>
+                    <th>Quarantine ID</th>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Confidence</th>
+                    <th>Reasoning</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUDIT TRAIL & LOGS -->
+      <div class="tab-page" id="tab-audit">
+        <div class="page-header">
+          <div>
+            <h2>Verifiable Audit Trail</h2>
+            <p>Immutable logs recording intent classification, reasoning chains, confidence scores, and action SHA-256 hashes.</p>
+          </div>
+          <div class="button-group">
+            <a href="/api/audit_trail/export_json" target="_blank" class="btn btn-secondary">
+              <i class="fa-solid fa-download"></i> Export JSON
+            </a>
+            <a href="/api/audit_trail/export_csv" target="_blank" class="btn btn-secondary">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-list-check"></i> System Transaction Log</h3>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="table-audit">
+              <thead>
+                <tr>
+                  <th>Audit ID</th>
+                  <th>Timestamp</th>
+                  <th>Sender</th>
+                  <th>Subject</th>
+                  <th>Intent</th>
+                  <th>Confidence</th>
+                  <th>Action Executed</th>
+                  <th>Integrity Hash</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- LIVE EMAIL SIMULATOR MODAL -->
+  <div class="modal-overlay" id="simulator-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-vial"></i> Live Interactive Email Simulator</h3>
+        <button class="modal-close" onclick="closeSimulatorModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Sender Email Address</label>
+          <input type="email" id="sim-sender" value="billing@vendor-partner.com" placeholder="sender@domain.com">
+        </div>
+        <div class="form-group">
+          <label>Email Subject Line</label>
+          <input type="text" id="sim-subject" value="Invoice Submission: INV-2026-990 for Web Services" placeholder="Subject">
+        </div>
+        <div class="form-group">
+          <label>Email Body Content</label>
+          <textarea id="sim-body" rows="6" placeholder="Enter email text...">Hi Accounts Payable,
+
+Please process attached tax invoice INV-2026-990 for $2,850.00 USD due on September 30, 2026 under PO-7712.
+
+Remit payment to our Chase bank account on record.
+
+Thanks,
+Billing Team</textarea>
+        </div>
+        <div class="form-group">
+          <label>Simulated Attachment Name (Optional)</label>
+          <input type="text" id="sim-attachment" value="Invoice_INV-2026-990.pdf" placeholder="e.g. Invoice_990.pdf">
+        </div>
+
+        <!-- Quick Preset Buttons -->
+        <div class="preset-buttons">
+          <span>Quick Presets:</span>
+          <button type="button" class="btn-chip" onclick="loadPreset('invoice')">Invoice</button>
+          <button type="button" class="btn-chip" onclick="loadPreset('query')">Payment Query</button>
+          <button type="button" class="btn-chip" onclick="loadPreset('dispute')">Dispute</button>
+          <button type="button" class="btn-chip" onclick="loadPreset('spam')">Spam</button>
+          <button type="button" class="btn-chip" onclick="loadPreset('ambiguous')">Borderline / Dual Intent</button>
+        </div>
+
+        <!-- AI Processing Indicator Overlay -->
+        <div id="sim-processing" class="processing-overlay" style="display: none;">
+          <div class="spinner"></div>
+          <p id="sim-processing-text">Analyzing Email Intent & Extracting Entities...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeSimulatorModal()">Cancel</button>
+        <button class="btn btn-primary" id="btn-run-sim" onclick="runLiveSimulation()">
+          <i class="fa-solid fa-play"></i> Run Agent Classification & Action
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

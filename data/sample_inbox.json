@@ -1,0 +1,92 @@
+[
+  {
+    "id": "EML-001",
+    "sender": "billing@acmesolutions.com",
+    "recipient": "ap@company.com",
+    "subject": "Invoice Submission: INV-2026-881 for August Services",
+    "body": "Dear AP Team,\n\nPlease find attached tax invoice INV-2026-881 for consulting services rendered in August 2026.\n\nSummary:\n- Invoice #: INV-2026-881\n- PO Number: PO-88901\n- Total Amount Due: $3,450.00 USD\n- Due Date: September 20, 2026\n\nPlease remit payment to our Chase bank account specified on the invoice.\n\nThanks,\nAcme Solutions Billing Team",
+    "timestamp": "2026-08-22T08:15:00Z",
+    "attachments": ["Invoice_INV-2026-881.pdf"]
+  },
+  {
+    "id": "EML-002",
+    "sender": "ar@apexconsulting.com",
+    "recipient": "ap@company.com",
+    "subject": "Payment Status Check - Invoice INV-9042",
+    "body": "Hi Accounts Payable,\n\nI am writing to check the payment status of our invoice INV-9042 ($4,200.00) which was submitted last month under PO-8812.\n\nCould you please let us know when disbursement is scheduled or provide remittance confirmation?\n\nBest regards,\nSarah Jenkins\nApex Consulting Ltd",
+    "timestamp": "2026-08-22T08:30:00Z",
+    "attachments": []
+  },
+  {
+    "id": "EML-003",
+    "sender": "finance@globaltech.io",
+    "recipient": "ap@company.com",
+    "subject": "URGENT: Dispute regarding Billing Error on Invoice INV-4402",
+    "body": "To Accounts Payable,\n\nWe are writing to formally dispute the $850 penalty fee listed on invoice INV-4402. This is an incorrect charge and unauthorized billing error. We delivered the software milestone on time per section 4 of our contract.\n\nWe do not agree to pay this penalty and demand an immediate corrected invoice. Please halt processing until this discrepancy is resolved.\n\nSincerely,\nMarcus Vance\nVP Finance, GlobalTech",
+    "timestamp": "2026-08-22T08:45:00Z",
+    "attachments": ["Contract_Milestone_Proof.pdf"]
+  },
+  {
+    "id": "EML-004",
+    "sender": "promo@cheap-seo.biz",
+    "recipient": "info@company.com",
+    "subject": "Boost your Google SEO ranking #1 in 7 days! 100% Free Trial",
+    "body": "Hey there!\n\nWant 100,000 hot leads and #1 Google ranking? Guaranteed returns for your business!\n\nClick here to claim your exclusive deal and wire money for instant setup.\n\nBest,\nSEO Guru Team",
+    "timestamp": "2026-08-22T09:00:00Z",
+    "attachments": []
+  },
+  {
+    "id": "EML-005",
+    "sender": "accounts@cloudsystems.net",
+    "recipient": "ap@company.com",
+    "subject": "Monthly Statement & Tax Invoice INV-7721",
+    "body": "Hello Finance,\n\nAttached is monthly billing statement INV-7721 for $1,250.00 due on September 15, 2026. PO Number: PO-9912.\n\nPlease process for payment.\n\nRegards,\nCloud Systems Billing",
+    "timestamp": "2026-08-22T09:05:00Z",
+    "attachments": ["Statement_INV7721.pdf"]
+  },
+  {
+    "id": "EML-006",
+    "sender": "david@suppliescorp.com",
+    "recipient": "ap@company.com",
+    "subject": "Status of invoice INV-8120 payment disbursement",
+    "body": "Good morning,\n\nCan you please confirm if invoice INV-8120 has been paid? We wanted to track payment timeline for our accounting records.\n\nThank you,\nDavid Miller",
+    "timestamp": "2026-08-22T09:12:00Z",
+    "attachments": []
+  },
+  {
+    "id": "EML-007",
+    "sender": "legal@vendorpartners.com",
+    "recipient": "ap@company.com",
+    "subject": "Notice of Billing Discrepancy & Dispute for PO-5510",
+    "body": "Dear Finance Department,\n\nOur audit identified a serious discrepancy in payment terms for PO-5510. You have double billed our line items resulting in an overcharged amount of $2,100. We require a refund or credit memo immediately.",
+    "timestamp": "2026-08-22T09:20:00Z",
+    "attachments": []
+  },
+  {
+    "id": "EML-008",
+    "sender": "invest@free-money.xyz",
+    "recipient": "ceo@company.com",
+    "subject": "Guaranteed Crypto Investment - 500% Return!",
+    "body": "Unclaimed funds waiting for you! Click this link to verify your wallet and wire funds to account immediately.",
+    "timestamp": "2026-08-22T09:25:00Z",
+    "attachments": []
+  },
+  {
+    "id": "EML-009",
+    "sender": "billing@apexconsulting.com",
+    "recipient": "ap@company.com",
+    "subject": "Payment status for INV-9042 and Dispute on $300 Late Charge",
+    "body": "Hello AP Team,\n\nCould you please check on payment status for invoice INV-9042 ($4,200.00)?\n\nAdditionally, please note we dispute the $300 late fee added to this statement. We submitted payment details on time, so this wrong amount must be removed before final disbursement.\n\nThanks,\nSarah Jenkins",
+    "timestamp": "2026-08-22T09:30:00Z",
+    "attachments": []
+  },
+  {
+    "id": "EML-010",
+    "sender": "security-alert@verify-bank-now.info",
+    "recipient": "ap@company.com",
+    "subject": "URGENT INVOICE PAYMENT DUE - $9,800.00 (INV-9999)",
+    "body": "ATTENTION AP MANAGER:\n\nTax Invoice INV-9999 for $9,800.00 is past due. Click here to verify account and wire money immediately to prevent service lock.\n\nClick link to view attached PDF invoice.",
+    "timestamp": "2026-08-22T09:35:00Z",
+    "attachments": []
+  }
+]
